@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordloom — weave words into cloth</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">
+      <h1>WORDLOOM</h1>
+      <p class="tagline">Weave words into cloth — a 120-second word game.</p>
+    </div>
+    <div class="clock" id="clock" aria-label="Time left">2:00</div>
+  </header>
+
+  <main>
+    <section class="board" aria-label="Loom">
+      <div id="grid" role="grid" aria-label="Letter loom, five by five"></div>
+      <div id="current" class="current-word empty" aria-live="polite">Tap letters to spell a word…</div>
+      <div id="feedback" class="feedback hint" role="status">Tap letters side by side to spell your first word.</div>
+      <div class="controls">
+        <button id="weave" class="action" type="button">Weave word ⏎</button>
+        <button id="undo" class="action ghost" type="button">Undo ⌫</button>
+        <button id="clear" class="action ghost" type="button">Clear Esc</button>
+        <button id="howto" class="action ghost" type="button">How to play</button>
+      </div>
+    </section>
+
+    <aside class="panel" aria-label="Score">
+      <div class="stat"><span>Score</span><strong id="score">0</strong></div>
+      <div class="stat"><span>Chain</span><strong id="chain">×1.00</strong></div>
+      <div class="stat"><span>Words woven</span><strong id="words">0</strong></div>
+      <h2>Woven words</h2>
+      <ol id="found"></ol>
+    </aside>
+  </main>
+</div>
+
+<div id="titleOverlay" class="overlay" role="dialog" aria-label="How to play Wordloom">
+  <div class="card">
+    <h1>WORDLOOM</h1>
+    <p class="subtitle">Weave words into cloth. The twist: every word after your first must cross the cloth you already wove.</p>
+    <ol class="rules">
+      <li><strong>Tap letters side by side</strong> — even diagonally — to spell a word of 3 letters or more.</li>
+      <li><strong>Your first word can start anywhere.</strong> Every word after it must use at least one glowing teal tile from your woven cloth.</li>
+      <li><strong>Longer words score more.</strong> Weave word after word without a miss and your chain multiplies the score.</li>
+    </ol>
+    <p class="controls-note"><b>120 seconds.</b> Mouse or touch: tap tiles, then <b>Weave word</b>. Keyboard: <b>arrows</b> move, <b>Space</b> adds a letter, <b>Enter</b> weaves, <b>Backspace</b> undoes, <b>Esc</b> clears.</p>
+    <button id="start" class="big" type="button">Start weaving</button>
+  </div>
+</div>
+
+<div id="endOverlay" class="overlay hidden" role="dialog" aria-label="Round over">
+  <div class="card">
+    <h2>Time! The cloth is finished.</h2>
+    <p class="subtitle">Here is how your weaving turned out.</p>
+    <div class="scorecard">
+      <div class="stat"><span>Final score</span><strong id="finalScore">0</strong></div>
+      <div class="stat"><span>Words woven</span><strong id="finalWords">0</strong></div>
+      <div class="stat"><span>Longest word</span><strong id="finalLongest">—</strong></div>
+      <div class="stat"><span>Best chain</span><strong id="finalChain">×1.00</strong></div>
+    </div>
+    <ol id="endFound"></ol>
+    <button id="again" class="big" type="button">Weave again</button>
+  </div>
+</div>
+
+<div id="howtoOverlay" class="overlay hidden" role="dialog" aria-label="How to play">
+  <div class="card">
+    <h2>How to play</h2>
+    <p class="subtitle">Weave words into cloth — every word after your first must cross the cloth you already wove.</p>
+    <ol class="rules">
+      <li><strong>Tap letters side by side</strong> — even diagonally — to spell a word of 3 letters or more.</li>
+      <li><strong>Your first word can start anywhere.</strong> Every word after it must use at least one glowing teal tile from your woven cloth.</li>
+      <li><strong>Longer words score more.</strong> Weave word after word without a miss and your chain multiplies the score.</li>
+    </ol>
+    <p class="controls-note"><b>120 seconds.</b> Mouse or touch: tap tiles, then <b>Weave word</b>. Keyboard: <b>arrows</b> move, <b>Space</b> adds a letter, <b>Enter</b> weaves, <b>Backspace</b> undoes, <b>Esc</b> clears.</p>
+    <button id="closeHowto" class="big" type="button">Back to the loom</button>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
